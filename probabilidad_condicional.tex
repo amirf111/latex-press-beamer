@@ -1,0 +1,121 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Paquetes útiles
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+% Información del documento
+\title{Probabilidad Condicional}
+\author{Tu Nombre}
+\institute{Tu Institución}
+\date{\today}
+
+\begin{document}
+
+% Página 1: Portada
+\frame{\titlepage}
+
+% Sección 1
+\section{Introducción a la Probabilidad Condicional}
+
+% Página 2
+\begin{frame}
+\frametitle{¿Qué es la Probabilidad Condicional?}
+\begin{itemize}
+    \item La probabilidad condicional es la probabilidad de que ocurra un evento $A$, dado que ha ocurrido otro evento $B$
+    \item Se denota como $P(A|B)$ y se lee: "probabilidad de $A$ dado $B$"
+    \item Es fundamental en estadística y teoría de la probabilidad
+\end{itemize}
+\vspace{0.5cm}
+\begin{block}{Definición Formal}
+    $$P(A|B) = \frac{P(A \cap B)}{P(B)}, \quad \text{donde } P(B) > 0$$
+\end{block}
+\end{frame}
+
+% Página 3
+\begin{frame}
+\frametitle{Ejemplo Intuitivo}
+\begin{example}
+Consideremos lanzar un dado justo:
+\begin{itemize}
+    \item Evento $A$: obtener un número par
+    \item Evento $B$: obtener un número mayor que 3
+    \item ¿Cuál es $P(A|B)$?
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Solución:}
+\begin{align*}
+    B &= \{4, 5, 6\} \implies P(B) = \frac{3}{6} = \frac{1}{2}\\
+    A \cap B &= \{4, 6\} \implies P(A \cap B) = \frac{2}{6} = \frac{1}{3}\\
+    P(A|B) &= \frac{P(A \cap B)}{P(B)} = \frac{1/3}{1/2} = \frac{2}{3}
+\end{align*}
+\end{example}
+\end{frame}
+
+% Sección 2
+\section{Teorema de Bayes}
+
+% Página 4
+\begin{frame}
+\frametitle{Teorema de Bayes}
+\begin{theorem}[Teorema de Bayes]
+Si $A$ y $B$ son eventos con $P(A) > 0$ y $P(B) > 0$, entonces:
+$$P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}$$
+\end{theorem}
+
+\vspace{0.5cm}
+\begin{alertblock}{Importancia}
+El Teorema de Bayes permite actualizar nuestras creencias sobre la probabilidad de un evento a partir de nueva evidencia.
+\end{alertblock}
+\end{frame}
+
+% Página 5
+\begin{frame}
+\frametitle{Aplicaciones del Teorema de Bayes}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Áreas de aplicación:}
+\begin{itemize}
+    \item Medicina (diagnóstico)
+    \item Machine Learning
+    \item Filtros de spam
+    \item Análisis de riesgo
+    \item Ciencia de datos
+\end{itemize}
+
+\column{0.5\textwidth}
+\begin{block}{Fórmula General}
+    $$P(A_i|B) = \frac{P(B|A_i)P(A_i)}{\sum_{j=1}^{n} P(B|A_j)P(A_j)}$$
+\end{block}
+\end{columns}
+\end{frame}
+
+% Sección 3
+\section{Propiedades y Conclusiones}
+
+% Página 6
+\begin{frame}
+\frametitle{Propiedades Importantes}
+\begin{enumerate}
+    \item \textbf{Regla de la multiplicación:}
+    $$P(A \cap B) = P(A|B) \cdot P(B) = P(B|A) \cdot P(A)$$
+
+    \item \textbf{Independencia:} Si $A$ y $B$ son independientes:
+    $$P(A|B) = P(A) \quad \text{y} \quad P(B|A) = P(B)$$
+
+    \item \textbf{Ley de probabilidad total:}
+    $$P(B) = \sum_{i=1}^{n} P(B|A_i)P(A_i)$$
+\end{enumerate}
+
+\vspace{0.3cm}
+\begin{center}
+\textbf{¡Gracias por su atención!}
+\end{center}
+\end{frame}
+
+\end{document}
